@@ -28,6 +28,31 @@ Each cell gives **median / sample SD**, in seconds per replay. The median and SD
 
 Jiaxin B had the lower pooled median of the two peers in all ten workload and size combinations. Ben B had the lower archived median on all five 100k workloads. Ben’s timings come from an earlier session, and small differences such as the 100k buildup gap do not establish a stable speed ranking. Joga’s 100k crowded B showed the largest observed SD among B rows. Cancel churn favored A over B for all three submissions at both sizes, consistent with the lower overhead of scanning a small active book.
 
+## Retry results through 3 December 2026 at 16:50 CET
+
+The follow-up replays use the same streams and repeat identities, with a
+15-second cap at 10k and a 60-second cap at 100k. This snapshot records 25 of
+202 retry outcomes. All 22 retries at 10k finished. At 100k, Ben's first two
+mixed A retries finished and a third hit the cap after 97,366 events. The
+other 177 retries were pending at the snapshot cutoff.
+
+The follow-up comparison retains completed five-second runs and substitutes
+the recorded retry outcome for each original timeout. For each workload and
+version, it reports the median and sample SD of completed replays, with
+separate completed, stopped, and pending counts. The original five-second
+results are shown above.
+
+| Events | Workload | Submission | Version | Median (s) | Sample SD (s) | Completed / stopped / pending |
+|---:|---|---|---|---:|---:|---:|
+| 10,000 | Buildup | Joga | A | 4.12576 | 0.17951 | 15 / 0 / 0 |
+| 10,000 | Crowded | Jiaxin | A | 4.37278 | 0.24350 | 15 / 0 / 0 |
+| 10,000 | Sweep | Joga | A | 4.22595 | 0.09849 | 15 / 0 / 0 |
+| 10,000 | Sweep | Jiaxin | A | 4.81527 | 0.20577 | 15 / 0 / 0 |
+| 100,000 | Mixed | Ben | A | 52.92611 | 5.23016 | 2 / 1 / 12 |
+
+[Full comparison at both sizes](results/peer_benchmark_retry_comparison.txt) ·
+[Raw retry outcomes](results/peer_benchmark_retry_repeats.jsonl)
+
 ## Inputs and measurement
 
 - Five standard stream workloads, two event counts, three seeds, and 1,000 available price levels. All 30 peer input hashes match the corresponding Ben archive entries. The data are synthetic. Queue concentration and separate liquidation experiments fall outside this comparison.
