@@ -1,0 +1,20 @@
+name: Assignment 1 peer benchmark
+on:
+  push:
+    branches: [lavi/assignment1-limit-order-book]
+    paths:
+      - 'Submissions/LaviBen/Assignment1/**'
+      - '.github/workflows/assignment1-peer-benchmark.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-evidence:
+    name: Verify peer benchmark evidence
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_peer_benchmark.py
+        working-directory: Submissions/LaviBen/Assignment1

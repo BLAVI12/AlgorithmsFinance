@@ -5,6 +5,12 @@
 - Branch: `lavi/assignment1-limit-order-book`
 - Language target: Python 3.10+
 
+The [peer benchmark report](PEER_BENCHMARK.md) compares both versions with
+Joga Singh’s and Jiaxin Huang’s implementations at 10,000 and 100,000 events.
+It includes timing medians, sample standard deviations, and correctness
+coverage. Run `python3 tools/check_peer_benchmark.py` to verify the evidence
+locally. GitHub Actions runs the same check.
+
 ## Current implementation status
 
 The interface and expected behavior are frozen in `CONTRACT.md`. The supplied
